@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment | IRCTC</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<button id="themeToggle" class="theme-btn">🌙</button>
+
+<div class="container">
+    <h1>💳 Payment</h1>
+
+    <div id="summary" style="margin-bottom:20px; text-align:center;"></div>
+
+    <div class="form">
+        <select id="paymentMethod">
+            <option value="">Select Payment Method</option>
+            <option>UPI</option>
+            <option>Debit Card</option>
+            <option>Credit Card</option>
+        </select>
+
+        <button id="payBtn">Pay & Confirm</button>
+    </div>
+
+    <div id="paymentMsg" style="text-align:center; margin-top:15px;"></div>
+</div>
+
+<script src="payment.js"></script>
+</body>
+</html>

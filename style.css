@@ -1,0 +1,305 @@
+/* =======================
+   GLOBAL RESET & BASE
+======================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    min-height: 100vh;
+    padding: 20px;
+    background: var(--bg-image) no-repeat center / cover;
+    color: #111827;
+}
+
+/* =======================
+   DAY / NIGHT BACKGROUND
+======================= */
+body.day {
+    --bg-image:
+        linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+        url("bg-day.jpg");
+}
+
+body.night {
+    --bg-image:
+        linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+        url("bg-night.jpg");
+}
+
+/* =======================
+   THEME TOGGLE BUTTON
+======================= */
+.theme-btn {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    padding: 10px 14px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    background: rgba(255,255,255,0.9);
+    color: #0f172a;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    z-index: 1000;
+}
+
+/* =======================
+   TRAIN ANIMATION
+======================= */
+.train-track {
+    position: fixed;
+    bottom: 6px;
+    width: 100%;
+    overflow: hidden;
+    z-index: 5;
+}
+
+.train {
+    font-size: 40px;
+    animation: moveTrain 12s linear infinite;
+}
+
+@keyframes moveTrain {
+    from { transform: translateX(-120px); }
+    to { transform: translateX(110vw); }
+}
+
+/* =======================
+   MAIN CONTAINER
+======================= */
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 28px;
+    border-radius: 16px;
+    background: rgba(248, 250, 252, 0.96);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+}
+
+/* =======================
+   BANNER
+======================= */
+.banner {
+    position: relative;
+    height: 240px;
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 28px;
+}
+
+.banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+}
+
+.banner-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 1;
+}
+
+.banner-text h2 {
+    font-size: 34px;
+    font-weight: 600;
+    color: #f8fafc;
+}
+
+.banner-text p {
+    font-size: 15px;
+    color: #e5e7eb;
+}
+
+/* =======================
+   PAGE HEADING
+======================= */
+h1 {
+    text-align: center;
+    margin-bottom: 24px;
+    font-size: 28px;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+/* =======================
+   FORM (PREMIUM INPUTS)
+======================= */
+.form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.form input,
+.form select {
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background: linear-gradient(180deg, #ffffff, #f1f5f9);
+    color: #111827;
+    font-size: 14px;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.06);
+    transition: all 0.25s ease;
+}
+
+.form input::placeholder {
+    color: #64748b;
+    font-weight: 500;
+}
+
+.form input:hover,
+.form select:hover {
+    border-color: #2563eb;
+}
+
+.form input:focus,
+.form select:focus {
+    outline: none;
+    border-color: #1e40af;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.2);
+}
+
+/* =======================
+   PRIMARY BUTTONS
+======================= */
+.form button,
+.container button {
+    padding: 12px 26px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+
+    background: linear-gradient(135deg, #1e40af, #0f172a);
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.4);
+    transition: all 0.25s ease;
+}
+
+.form button:hover,
+.container button:hover {
+    background: linear-gradient(135deg, #2563eb, #1e3a8a);
+    transform: translateY(-2px);
+    box-shadow: 0 16px 35px rgba(30, 58, 138, 0.5);
+}
+
+.form button:active,
+.container button:active {
+    transform: scale(0.96);
+}
+
+/* =======================
+   TABLE
+======================= */
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 14px;
+    border: 1px solid #e5e7eb;
+    text-align: center;
+}
+
+th {
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    color: #f8fafc;
+}
+
+tbody tr:hover {
+    background: #eef2ff;
+}
+
+/* =======================
+   BOOK BUTTON (TABLE)
+======================= */
+table button {
+    padding: 6px 16px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #15803d, #166534);
+    color: #fff;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+table button:hover {
+    background: linear-gradient(135deg, #22c55e, #15803d);
+    transform: scale(1.05);
+}
+
+/* =======================
+   CONFIRMATION CARD
+======================= */
+#confirmationBox {
+    margin: auto;
+    max-width: 520px;
+    padding: 28px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #f8fafc, #eef2ff);
+    box-shadow: 0 20px 40px rgba(15,23,42,0.25);
+    transition: transform 0.3s ease;
+}
+
+#confirmationBox:hover {
+    transform: translateY(-3px);
+}
+
+#confirmationBox p {
+    margin: 8px 0;
+}
+
+/* =======================
+   MOBILE OPTIMIZATION
+======================= */
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    .container {
+        padding: 20px;
+    }
+
+    .banner {
+        height: 180px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    .form {
+        grid-template-columns: 1fr;
+    }
+
+    table {
+        font-size: 13px;
+    }
+}

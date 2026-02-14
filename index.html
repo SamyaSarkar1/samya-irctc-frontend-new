@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IRCTC Ticket Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Theme Toggle -->
+<button id="themeToggle" class="theme-btn">🌙</button>
+
+<!-- Train Animation -->
+<div class="train-track">
+    <div class="train">🚆</div>
+</div>
+
+<div class="container">
+
+    <!-- Banner -->
+    <div class="banner">
+        <img src="train-banner.jpg" alt="Indian Railways">
+        <div class="banner-text">
+            <h2>Indian Railways Ticket Booking</h2>
+            <p>Search • Book • Travel</p>
+        </div>
+    </div>
+
+    <h1>🎟 IRCTC Ticket Booking</h1>
+
+    <!-- Search Form -->
+    <div class="form">
+        <input type="text" id="source" placeholder="From Station">
+        <input type="text" id="destination" placeholder="To Station">
+
+        <!-- UI only (not used by backend yet) -->
+        <input type="date">
+        <select>
+            <option>Sleeper</option>
+            <option>3AC</option>
+            <option>2AC</option>
+        </select>
+
+        <button id="searchBtn">Search Trains</button>
+    </div>
+
+    <!-- Loader -->
+    <div id="loader" class="loader hidden"></div>
+
+    <!-- Result Table -->
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Train No</th>
+                    <th>Train Name</th>
+                    <th>Source</th>
+                    <th>Destination</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="result"></tbody>
+        </table>
+    </div>
+
+</div>
+
+<!-- IMPORTANT: Load script.js, NOT auth.js -->
+<script type="module" src="script.js"></script>
+</body>
+</html>

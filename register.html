@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | IRCTC</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<button id="themeToggle" class="theme-btn">🌙</button>
+
+<div class="container">
+    <h1>📝 Register</h1>
+
+    <div class="form">
+        <input type="text" id="regName" placeholder="Full Name">
+        <input type="email" id="regEmail" placeholder="Email">
+
+        <input type="password" id="regPassword" placeholder="Password">
+        <input type="password" id="regConfirmPassword" placeholder="Confirm Password">
+
+        <!-- Show password -->
+        <label style="font-size:13px;">
+            <input type="checkbox" id="showPassword"> Show Password
+        </label>
+
+        <button id="registerBtn">Register</button>
+    </div>
+
+    <p style="text-align:center; margin-top:14px;">
+        Already have an account?
+        <a href="login.html">Login</a>
+    </p>
+
+    <div id="registerMsg" style="text-align:center; margin-top:15px;"></div>
+</div>
+
+<script type="module" src="auth.js"></script>
+</body>
+</html>
